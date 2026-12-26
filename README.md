@@ -1,3 +1,9 @@
+from pathlib import Path
+src = Path("/mnt/data/roza_bukvami.html")
+html = src.read_text(encoding="utf-8").replace("const phrase='для тебя';", "const phrase='я тебя люблю';")
+out = Path("/mnt/data/roza_ya_tebya_lyublyu.html")
+out.write_text(html, encoding="utf-8")
+print(f"Готово: {out}")
 <!DOCTYPE html>
 <html lang="ru">
 <head>
